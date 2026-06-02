@@ -1,0 +1,24 @@
+model Task {
+  id          String      @id @default(uuid())
+  projectId   String
+  title       String
+  description String?
+  assignedTo  String?     
+  priority    TaskPriority @default(MEDIUM)
+  status      TaskStatus   @default(TODO)
+  dueDate     DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignee    User?        @relation("AssignedTasks", fields: [assignedTo], references: [id], onDelete: SetNull)
+  comments    Comment[]
+  attachments Attachment[]
+  activity    ActivityLog[]
+
+  @@unique([projectId, title]) // prevents duplicate task titles within a project
+  @@index([projectId])
+  @@index([assignedTo])
+  @@index([priority])
+  @@index([status])
+}
