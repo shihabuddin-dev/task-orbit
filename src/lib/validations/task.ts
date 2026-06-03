@@ -7,7 +7,7 @@ export const taskCreateSchema = z.object({
   assignedTo: z.string().nullable().optional(),
   priority: z.enum(['HIGH', 'MEDIUM', 'LOW']).default('MEDIUM'),
   status: z.enum(['TODO', 'IN_PROGRESS', 'COMPLETED']).default('TODO'),
-  dueDate: z.string().nullable().optional().refine((v) => {
+  dueDate: z.string().nullable().optional().refine((v: string | null | undefined) => {
     if (!v) return true;
     const d = new Date(v);
     return !isNaN(d.getTime()) && d.getTime() > Date.now();

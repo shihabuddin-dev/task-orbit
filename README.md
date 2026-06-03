@@ -1,61 +1,70 @@
 # TaskOrbit
 
-Plan. Collaborate. Deliver.
+TaskOrbit is a full-stack project and task collaboration system built with Next.js, Prisma, and TypeScript.
 
-TaskOrbit is a modern project & task collaboration SaaS scaffolded for enterprise-grade production use.
+## Features
+- Email + password authentication with secure session cookies
+- Role-based access control: Admin, Project Manager, Team Member
+- Project creation, update, deletion, and dashboard summary
+- Task creation, status tracking, priority management, and project linkage
+- Activity log for recent project and task actions
+- Demo credentials for instant access
+- Responsive UI built with Tailwind CSS
 
 ## Tech Stack
 - Next.js 16.2.7
 - React 19
 - TypeScript
 - Tailwind CSS v4
-- Prisma + PostgreSQL (Neon)
-- Better Auth
-- UploadThing
+- Prisma + PostgreSQL
 
-## Quick Start
-1. Copy `.env.example` to `.env` and fill values.
+## Getting Started
+1. Copy `.env.example` to `.env` and update values.
 2. Install dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
-3. Generate Prisma client and run migrations:
+3. Merge Prisma model files and generate Prisma client:
 
 ```bash
-npx prisma generate
-npx prisma migrate dev --name init
+pnpm prisma:generate
 ```
 
-4. Seed the database:
+4. Run database migrations:
 
 ```bash
-# using ts-node (install if needed)
-npx ts-node prisma/seed.ts
+pnpm prisma:migrate
 ```
 
-5. Run the dev server:
+5. Seed the database:
 
 ```bash
-npm run dev
+pnpm exec ts-node prisma/seed.ts
 ```
 
-## Better Auth Setup
-Follow Better Auth docs to configure an application. Set `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in `.env`.
+6. Start the development server:
 
-## Prisma
-Schema is in `prisma/schema.prisma`. Key models: `User`, `Project`, `Task`, `Comment`, `Attachment`, `Notification`, `ActivityLog`.
+```bash
+pnpm dev
+```
+
+## Environment Variables
+- `DATABASE_URL` — database connection string
+- `AUTH_SECRET` — application session signing secret
+- `NEXT_PUBLIC_APP_URL` — site URL
 
 ## Demo Credentials
-- admin@example.com / Password123!
-- pm1@example.com / Password123!
-- member0@example.com / Password123!
+- Admin: `admin@example.com` / `Password123!`
+- Project Manager: `pm1@example.com` / `Password123!`
+- Team Member: `member0@example.com` / `Password123!`
 
-## Next Steps
-- Implement Next.js Route Handlers and Server Actions for CRUD flows
-- Build frontend pages under `src/app` for auth, dashboard, projects, tasks, analytics
-- Integrate UploadThing for attachments
-- Implement RBAC using middleware and server-side checks
-- Add tests (Vitest + Playwright)
+## Database Schema
+The Prisma schema is assembled from modular files under `prisma/schema/` and merged into `prisma/schema.prisma` with `prisma/merge-schemas.js`.
+
+## Notes
+- The app uses a built-in cookie-based auth layer instead of external auth providers.
+- The dashboard, projects page, and tasks page are implemented in `src/app/`.
+- Seeded users are created with a hashed password so login works immediately.
 
